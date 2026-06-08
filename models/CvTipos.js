@@ -1,8 +1,8 @@
 const Sequelize = require('sequelize');
 const database = require('../config/db');
 
-const CvTipos = database.define(
-    'CvTipo', {
+const CvTipo = database.define(
+    'CvTipos', {
         id: {
             type: Sequelize.INTEGER(11),
             autoIncrement:true,
@@ -24,12 +24,14 @@ const CvTipos = database.define(
     },{timestamps:false}
 );
 // relacao de um (CvFamilia) para Muitos (CvTipos)
-CvFamilia.hasMany(CvTipos,{
+CvFamilia.hasMany(CvTipo,{
     foreignKey:'idFamilia',
     as:'tipos'
 });
 
-CvTipos.belongsTo(CvFamilia,{
+CvTipo.belongsTo(CvFamilia,{
     foreignKey:'idFamilia',
     as:'familiaPai'
 });
+
+module.exports(CvTipo);
